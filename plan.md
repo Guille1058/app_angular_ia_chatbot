@@ -182,9 +182,9 @@ repartirán y quedarán reflejadas en los commits correspondientes.
 
 ### Fase 2 — Prototipo
 
-- [ ] **T5** — Crear el endpoint de generación en Express y conectarlo con
+- [x] **T5** — Crear el endpoint de generación en Express y conectarlo con
   Gemini.
-- [ ] **T6** — Añadir la configuración segura de `.env` y `.env.example`.
+- [x] **T6** — Añadir la configuración segura de `.env` y `.env.example`.
 - [ ] **T7** — Implementar el formulario Angular, su servicio HTTP y la
   presentación inicial del resultado.
 - [ ] **T8** — Probar una generación de cuento de extremo a extremo.
