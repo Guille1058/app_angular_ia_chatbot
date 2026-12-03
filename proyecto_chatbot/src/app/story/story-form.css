@@ -1,0 +1,110 @@
+form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label,
+legend,
+#age-unit {
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+input:not([type='radio']),
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 1.25rem;
+  color: inherit;
+  background: var(--page);
+  border: 0;
+  border-bottom: 4px solid var(--night);
+  border-radius: 6px 6px 0 0;
+  resize: vertical;
+  field-sizing: content;
+}
+
+fieldset.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+}
+
+legend {
+  float: left;
+}
+
+input#age {
+  width: 5rem;
+}
+
+[aria-invalid='true'] {
+  border-bottom-color: var(--error) !important;
+}
+
+::placeholder {
+  color: #5a6391;
+  opacity: 1;
+}
+
+.hint {
+  font-size: 1rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-right: 0.75rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.option input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--night);
+}
+
+button {
+  justify-self: start;
+  padding: 0.75rem 2rem;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--page);
+  background: var(--night);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #101b4d;
+}
+
+button[aria-disabled='true'] {
+  cursor: progress;
+}

@@ -1,0 +1,19 @@
+article {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 36rem;
+  font-size: 1.25rem;
+  line-height: 1.75;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.2;
+  color: var(--moon);
+  outline: none;
+  text-wrap: balance;
+}
+
+.moral {
+  color: var(--moon);
+}

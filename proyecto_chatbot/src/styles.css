@@ -1,1 +1,37 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@fontsource/andika/latin-400.css';
+@import '@fontsource/andika/latin-700.css';
+
+:root {
+  --day: #ffc83d;
+  --night: #1b2a6b;
+  --moon: #ffe9a8;
+  --page: #ffffff;
+  --error: #8f1030;
+
+  font-family: Andika, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.6;
+  color: var(--night);
+  background: var(--day);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--night);
+  outline-offset: 3px;
+}

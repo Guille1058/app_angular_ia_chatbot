@@ -1,0 +1,71 @@
+<form [formRoot]="storyForm">
+  <div class="field">
+    <label for="name">Había una vez un personaje llamado</label>
+    <input
+      id="name"
+      autocomplete="off"
+      aria-describedby="name-hint name-error"
+      [attr.aria-invalid]="storyForm.name().touched() && storyForm.name().invalid()"
+      [formField]="storyForm.name"
+    />
+    <p id="name-hint" class="hint">Inventa un nombre, no uses el de una persona real.</p>
+    <app-field-error id="name-error" [field]="storyForm.name" />
+  </div>
+
+  <div class="field">
+    <label for="theme">que vivió esta aventura:</label>
+    <textarea
+      id="theme"
+      rows="2"
+      placeholder="Por ejemplo: buscar el camino a casa en un bosque mágico"
+      aria-describedby="theme-error"
+      [attr.aria-invalid]="storyForm.theme().touched() && storyForm.theme().invalid()"
+      [formField]="storyForm.theme"
+    ></textarea>
+    <app-field-error id="theme-error" [field]="storyForm.theme" />
+  </div>
+
+  <div class="field">
+    <label for="moral">y aprendió que</label>
+    <textarea
+      id="moral"
+      rows="2"
+      placeholder="Por ejemplo: pedir ayuda también es ser valiente"
+      aria-describedby="moral-error"
+      [attr.aria-invalid]="storyForm.moral().touched() && storyForm.moral().invalid()"
+      [formField]="storyForm.moral"
+    ></textarea>
+    <app-field-error id="moral-error" [field]="storyForm.moral" />
+  </div>
+
+  <div class="field">
+    <div class="inline">
+      <label for="age">Es un cuento para alguien de</label>
+      <input
+        id="age"
+        type="number"
+        aria-describedby="age-unit age-error"
+        [attr.aria-invalid]="storyForm.age().touched() && storyForm.age().invalid()"
+        [formField]="storyForm.age"
+      />
+      <span id="age-unit">años</span>
+    </div>
+    <app-field-error id="age-error" [field]="storyForm.age" />
+  </div>
+
+  <fieldset class="field">
+    <legend>y tiene que ser</legend>
+    <div class="inline">
+      @for (length of lengths; track length.value) {
+        <label class="option">
+          <input type="radio" [value]="length.value" [formField]="storyForm.length" />
+          {{ length.label }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <button type="submit" [attr.aria-disabled]="loading()">
+    {{ loading() ? 'Creando el cuento…' : 'Crear cuento' }}
+  </button>
+</form>

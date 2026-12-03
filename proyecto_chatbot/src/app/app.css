@@ -1,0 +1,69 @@
+main {
+  display: grid;
+  min-height: 100dvh;
+}
+
+.day,
+.night {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.night {
+  color: var(--page);
+  background: var(--night);
+}
+
+.moon {
+  width: 7rem;
+  aspect-ratio: 1;
+  margin-bottom: 2rem;
+  border-radius: 50%;
+  box-shadow: inset -2rem 0 var(--moon);
+  transition: box-shadow 1s ease-out;
+}
+
+.moon.ready {
+  box-shadow: inset -7rem 0 var(--moon);
+}
+
+.moon.loading {
+  animation: wax 3s ease-in-out infinite alternate;
+}
+
+@keyframes wax {
+  from {
+    box-shadow: inset -0.75rem 0 var(--moon);
+  }
+  to {
+    box-shadow: inset -6.5rem 0 var(--moon);
+  }
+}
+
+.message {
+  max-width: 28rem;
+  scroll-margin-block: 6rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 60rem) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .moon.loading {
+    animation: none;
+    transition: none;
+  }
+}

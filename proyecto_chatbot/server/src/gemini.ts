@@ -4,18 +4,39 @@ import { parseStoryResponse, type StoryRequest, type StoryResponse } from './sto
 
 export type StoryGenerator = (request: StoryRequest) => Promise<StoryResponse>;
 
-export function createGeminiGenerator(apiKey: string, model: string): StoryGenerator {
-  const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 60_000 } });
-
+export function withFallback(generators: StoryGenerator[]): StoryGenerator {
   return async (request) => {
-    const response = await ai.models.generateContent({
-      model,
-      contents: JSON.stringify(request),
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-        responseMimeType: 'application/json',
-      },
-    });
-    return parseStoryResponse(response.text ?? '');
+    let lastError: unknown;
+    for (const generate of generators) {
+      try {
+        return await generate(request);
+      } catch (error) {
+        console.warn('Intento fallido:', error instanceof Error ? error.message : 'desconocido');
+        lastError = error;
+      }
+    }
+    throw lastError;
   };
+}
+
+export function createGeminiGenerator(apiKey: string, models: string[]): StoryGenerator {
+  const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 15_000 } });
+
+  const generateWith =
+    (model: string): StoryGenerator =>
+    async (request) => {
+      const response = await ai.models.generateContent({
+        model,
+        contents: JSON.stringify(request),
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
+          responseMimeType: 'application/json',
+        },
+      });
+      const story = parseStoryResponse(response.text ?? '');
+      console.log(`Respuesta generada con ${model}`);
+      return story;
+    };
+
+  return withFallback(models.map(generateWith));
 }

@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import type { AddressInfo } from 'node:net';
 import { test, type TestContext } from 'node:test';
 import { createApp } from './app.ts';
-import type { StoryGenerator } from './gemini.ts';
+import { withFallback, type StoryGenerator } from './gemini.ts';
 import { parseStoryResponse, type StoryResponse } from './story.ts';
 
 const validRequest = {
@@ -76,6 +76,19 @@ test('responde 502 sin exponer el error del proveedor', async (t) => {
 
   assert.equal(response.status, 502);
   assert.doesNotMatch(await response.text(), /detalle interno/);
+});
+
+test('usa el siguiente modelo si uno falla, y solo falla si fallan todos', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const request = { ...validRequest, length: 'corta' } as const;
+  const busy: StoryGenerator = async () => {
+    throw new Error('saturado');
+  };
+  const unused = t.mock.fn<StoryGenerator>(async () => story);
+
+  assert.deepEqual(await withFallback([busy, async () => story, unused])(request), story);
+  assert.equal(unused.mock.callCount(), 0);
+  await assert.rejects(withFallback([busy, busy])(request), /saturado/);
 });
 
 test('acepta las respuestas story y redirect, y rechaza las demás', () => {

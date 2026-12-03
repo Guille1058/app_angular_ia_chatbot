@@ -7,10 +7,12 @@ if (!apiKey) {
   process.exit(1);
 }
 
-const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+const DEFAULT_MODELS =
+  'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3.8-flash';
+const models = (process.env.GEMINI_MODELS || DEFAULT_MODELS).split(',').map((name) => name.trim());
 const port = Number(process.env.PORT || 3000);
 
-createApp(createGeminiGenerator(apiKey, model)).listen(port, 'localhost', (error) => {
+createApp(createGeminiGenerator(apiKey, models)).listen(port, 'localhost', (error) => {
   if (error) throw error;
   console.log(`Servidor disponible en http://localhost:${port}`);
 });
