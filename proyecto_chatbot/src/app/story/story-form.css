@@ -1,5 +1,6 @@
 form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -96,7 +97,8 @@ button {
   font-weight: 700;
   color: var(--page);
   background: var(--night);
-  border: 0;
+  /* Becomes visible in high contrast mode, where backgrounds are removed. */
+  border: 2px solid transparent;
   border-radius: 999px;
   cursor: pointer;
 }

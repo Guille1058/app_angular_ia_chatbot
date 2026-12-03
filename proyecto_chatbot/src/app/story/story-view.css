@@ -1,5 +1,6 @@
 article {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   max-width: 36rem;
   font-size: 1.25rem;
@@ -7,7 +8,7 @@ article {
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(1.5rem, 3vw + 1rem, 2.75rem);
   line-height: 1.2;
   color: var(--moon);
   outline: none;

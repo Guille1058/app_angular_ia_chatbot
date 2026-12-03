@@ -197,10 +197,10 @@ repartirán y quedarán reflejadas en los commits correspondientes.
 - [x] **T11** — Mejorar el prompt mediante pruebas con varias edades, temas y
   peticiones de seguimiento.
 - [x] **T12** — Añadir estados de carga y mensajes de error claros.
-- [ ] **T13** — Comprobar la accesibilidad y el diseño adaptable de la interfaz.
-- [ ] **T14** — Actualizar el README con descripción, integrantes, instalación
+- [x] **T13** — Comprobar la accesibilidad y el diseño adaptable de la interfaz.
+- [x] **T14** — Actualizar el README con descripción, integrantes, instalación
   y arranque, prompt, capturas y reparto de tareas.
-- [ ] **T15** — Ejecutar `npm run build`, `npm test` y las pruebas del servidor;
+- [x] **T15** — Ejecutar `npm run build`, `npm test` y las pruebas del servidor;
   resolver los fallos relacionados con los criterios de aceptación.
 
 ### Fase 4 — Presentación

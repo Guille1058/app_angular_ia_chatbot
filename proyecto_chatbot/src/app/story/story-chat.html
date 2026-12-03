@@ -14,6 +14,7 @@
       aria-describedby="draft-error"
       [attr.aria-invalid]="draftForm().touched() && draftForm().invalid()"
       [formField]="draftForm"
+      (focusout)="draft() || draftForm().reset()"
     />
     <button type="submit" class="primary" [attr.aria-disabled]="loading()">Pedir cambio</button>
   </div>
