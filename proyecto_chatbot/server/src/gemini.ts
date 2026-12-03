@@ -1,8 +1,13 @@
 import { GoogleGenAI } from '@google/genai';
 import { SYSTEM_PROMPT } from './prompt.ts';
-import { parseStoryResponse, type StoryRequest, type StoryResponse } from './story.ts';
+import {
+  parseStoryResponse,
+  type ChatRequest,
+  type StoryRequest,
+  type StoryResponse,
+} from './story.ts';
 
-export type StoryGenerator = (request: StoryRequest) => Promise<StoryResponse>;
+export type StoryGenerator = (request: StoryRequest | ChatRequest) => Promise<StoryResponse>;
 
 export function withFallback(generators: StoryGenerator[]): StoryGenerator {
   return async (request) => {

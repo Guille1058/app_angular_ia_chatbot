@@ -1,15 +1,40 @@
 <main>
   <section class="day">
     <h1>Cuentacuentos</h1>
-    <app-story-form [loading]="state().status === 'loading'" (create)="createStory($event)" />
+    <app-story-form [loading]="loading()" (create)="createStory($event)" />
   </section>
 
   <section class="night" aria-label="Tu cuento">
-    <div class="moon" [class]="state().status" aria-hidden="true"></div>
-    <p #status class="message" role="status">{{ message() }}</p>
-    @let current = state();
-    @if (current.status === 'ready') {
-      <app-story-view [story]="current.story" />
+    <div
+      class="moon"
+      [class.loading]="loading()"
+      [class.ready]="currentStory()"
+      aria-hidden="true"
+    ></div>
+    @for (entry of conversation(); track entry) {
+      @switch (entry.type) {
+        @case ('story') {
+          <app-story-view [story]="entry" />
+        }
+        @case ('user') {
+          <p class="request"><strong>Has pedido:</strong> {{ entry.message }}</p>
+        }
+        @case ('redirect') {
+          <!-- The latest redirect is shown, and announced, in the status message below. -->
+          @if (!$last) {
+            <p class="message">{{ entry.message }}</p>
+          }
+        }
+      }
+    }
+    <p #status class="message" [class.error]="error()" role="status">{{ message() }}</p>
+    @if (currentStory()) {
+      <app-story-chat
+        [loading]="loading()"
+        [(draft)]="draft"
+        (ask)="adjustStory($event)"
+        (restart)="restart()"
+      />
     }
   </section>
 </main>

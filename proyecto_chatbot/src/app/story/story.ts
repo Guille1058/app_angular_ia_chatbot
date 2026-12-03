@@ -21,3 +21,16 @@ export interface Redirect {
 }
 
 export type StoryResponse = Story | Redirect;
+
+export interface ChatRequest {
+  story: Story;
+  age: number;
+  message: string;
+}
+
+export interface UserMessage {
+  type: 'user';
+  message: string;
+}
+
+export type ChatEntry = StoryResponse | UserMessage;

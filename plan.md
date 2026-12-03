@@ -191,12 +191,12 @@ repartirán y quedarán reflejadas en los commits correspondientes.
 
 ### Fase 3 — Desarrollo y calidad
 
-- [ ] **T9** — Completar la interfaz conversacional y permitir ajustes del
+- [x] **T9** — Completar la interfaz conversacional y permitir ajustes del
   cuento dentro de su contexto.
-- [ ] **T10** — Añadir validación de los datos tanto en Angular como en Express.
-- [ ] **T11** — Mejorar el prompt mediante pruebas con varias edades, temas y
+- [x] **T10** — Añadir validación de los datos tanto en Angular como en Express.
+- [x] **T11** — Mejorar el prompt mediante pruebas con varias edades, temas y
   peticiones de seguimiento.
-- [ ] **T12** — Añadir estados de carga y mensajes de error claros.
+- [x] **T12** — Añadir estados de carga y mensajes de error claros.
 - [ ] **T13** — Comprobar la accesibilidad y el diseño adaptable de la interfaz.
 - [ ] **T14** — Actualizar el README con descripción, integrantes, instalación
   y arranque, prompt, capturas y reparto de tareas.

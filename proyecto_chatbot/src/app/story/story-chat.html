@@ -1,0 +1,24 @@
+<form [formRoot]="draftForm">
+  <label for="draft">¿Qué cambiamos del cuento?</label>
+  <div class="suggestions">
+    @for (suggestion of suggestions; track suggestion) {
+      <button type="button" [attr.aria-disabled]="loading()" (click)="send(suggestion)">
+        {{ suggestion }}
+      </button>
+    }
+  </div>
+  <div class="composer">
+    <input
+      id="draft"
+      autocomplete="off"
+      aria-describedby="draft-error"
+      [attr.aria-invalid]="draftForm().touched() && draftForm().invalid()"
+      [formField]="draftForm"
+    />
+    <button type="submit" class="primary" [attr.aria-disabled]="loading()">Pedir cambio</button>
+  </div>
+  <app-field-error id="draft-error" [field]="draftForm" />
+</form>
+<button type="button" [attr.aria-disabled]="loading()" (click)="loading() || restart.emit()">
+  Empezar de nuevo
+</button>

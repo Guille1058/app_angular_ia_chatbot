@@ -68,6 +68,18 @@ describe('App', () => {
     expect(page.querySelector('#age-error')!.textContent).toContain('entre 3 y 12');
   });
 
+  it('no acepta textos sin letras ni datos de contacto', async () => {
+    fill('name', '123 !!!');
+    fill('theme', 'escribir a ana@example.com');
+    fill('moral', 'llamar al 612 345 678');
+    await submit();
+
+    http.expectNone('/api/stories');
+    expect(page.querySelector('#name-error')!.textContent).toContain('Escribe un nombre');
+    expect(page.querySelector('#theme-error')!.textContent).toContain('No incluyas correos');
+    expect(page.querySelector('#moral-error')!.textContent).toContain('No incluyas correos');
+  });
+
   it('muestra el cuento con título, párrafos y moraleja', async () => {
     await submitValidForm();
     expect(status()).toContain('Escribiendo');
@@ -87,6 +99,23 @@ describe('App', () => {
     await submitValidForm();
     await submit();
 
+    http.expectOne('/api/stories');
+  });
+
+  it('avisa si el cuento tarda más de lo normal', async () => {
+    vi.useFakeTimers();
+    try {
+      fill('name', request.name);
+      fill('theme', request.theme);
+      fill('moral', request.moral);
+      page.querySelector<HTMLButtonElement>('button')!.click();
+      await vi.advanceTimersByTimeAsync(9_000);
+      expect(status()).toContain('Escribiendo');
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(status()).toContain('tardando más de lo normal');
+    } finally {
+      vi.useRealTimers();
+    }
     http.expectOne('/api/stories');
   });
 
@@ -110,5 +139,80 @@ describe('App', () => {
     http.expectOne('/api/stories').error(new ProgressEvent('error'));
     await fixture.whenStable();
     expect(status()).toContain('No hay conexión');
+
+    await submit();
+    http
+      .expectOne('/api/stories')
+      .flush({ error: new SyntaxError('x') }, { status: 500, statusText: 'Error' });
+    await fixture.whenStable();
+    expect(status()).toContain('No hay conexión');
+  });
+
+  describe('con un cuento creado', () => {
+    const story = { type: 'story', title: 'Luna', paragraphs: ['Uno'], moral: 'Ayudar' };
+
+    beforeEach(async () => {
+      await submitValidForm();
+      http.expectOne('/api/stories').flush(story);
+      await fixture.whenStable();
+    });
+
+    async function clickButton(text: string): Promise<void> {
+      [...page.querySelectorAll('button')]
+        .find((button) => button.textContent!.trim() === text)!
+        .click();
+      await fixture.whenStable();
+    }
+
+    it('pide cambios sobre la última versión del cuento', async () => {
+      fill('draft', 'Añade un dragón');
+      await clickButton('Pedir cambio');
+
+      const call = http.expectOne('/api/stories/chat');
+      expect(call.request.body).toEqual({ story, age: 6, message: 'Añade un dragón' });
+      expect(page.querySelector('.request')!.textContent).toContain('Añade un dragón');
+      const changed = { ...story, title: 'Luna y el dragón' };
+      call.flush(changed);
+      await fixture.whenStable();
+
+      expect(page.querySelectorAll('article').length).toBe(2);
+      expect(page.querySelector<HTMLInputElement>('#draft')!.value).toBe('');
+      expect(page.querySelector('#draft-error')!.textContent!.trim()).toBe('');
+
+      await clickButton('Cambia el final');
+      const next = http.expectOne('/api/stories/chat');
+      expect(next.request.body.story).toEqual(changed);
+    });
+
+    it('no envía una petición vacía', async () => {
+      await clickButton('Pedir cambio');
+
+      http.expectNone('/api/stories/chat');
+      expect(page.querySelector('#draft-error')!.textContent).toContain('Escribe qué quieres');
+    });
+
+    it('conserva el cuento y devuelve el texto al campo si falla el cambio', async () => {
+      fill('draft', 'Añade un dragón');
+      await clickButton('Pedir cambio');
+      http
+        .expectOne('/api/stories/chat')
+        .flush({ error: 'No se ha podido' }, { status: 502, statusText: 'Bad Gateway' });
+      await fixture.whenStable();
+
+      expect(status()).toBe('No se ha podido');
+      expect(page.querySelectorAll('article').length).toBe(1);
+      expect(page.querySelector('.request')).toBeNull();
+      expect(page.querySelector<HTMLInputElement>('#draft')!.value).toBe('Añade un dragón');
+    });
+
+    it('empieza de nuevo con el formulario vacío', async () => {
+      await clickButton('Empezar de nuevo');
+
+      expect(page.querySelector('article')).toBeNull();
+      expect(page.querySelector('app-story-chat')).toBeNull();
+      expect(page.querySelector<HTMLInputElement>('#name')!.value).toBe('');
+      expect(page.querySelector('#name-error')!.textContent!.trim()).toBe('');
+      expect(document.activeElement?.id).toBe('name');
+    });
   });
 });
