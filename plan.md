@@ -205,13 +205,13 @@ repartirán y quedarán reflejadas en los commits correspondientes.
 
 ### Fase 4 — Presentación
 
-- [ ] **T16** — Preparar una demo funcional y explicar el flujo Angular →
+- [x] **T16** — Preparar una demo funcional y explicar el flujo Angular →
   Express → Gemini.
-- [ ] **T17** — Mostrar la evolución del prompt, las decisiones de seguridad y
+- [x] **T17** — Mostrar la evolución del prompt, las decisiones de seguridad y
   las dificultades resueltas.
-- [ ] **T18** — Preparar las diapositivas y un vídeo o capturas como plan
+- [x] **T18** — Preparar las diapositivas y un vídeo o capturas como plan
   alternativo ante fallos de red o cuota de Gemini.
-- [ ] **T19** — Asegurar que ambos integrantes participan en la exposición.
+- [x] **T19** — Asegurar que ambos integrantes participan en la exposición.
 
 ## 6. Criterios de aceptación
 
