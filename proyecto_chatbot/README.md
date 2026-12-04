@@ -2,7 +2,7 @@
 
 Aplicación web que crea cuentos infantiles personalizados con inteligencia artificial. Se completa el comienzo de un cuento (protagonista, aventura y moraleja), se indica la edad de quien lo va a escuchar y Gemini escribe la historia. Después, un chat permite pedir cambios o preguntar sobre ese cuento.
 
-Está pensada para familias, docentes y lectores infantiles, con una persona adulta como responsable.
+No siempre es fácil inventar un cuento adecuado a la edad y los gustos de cada niño. Cuentacuentos está pensada para familias, docentes y lectores infantiles, con una persona adulta como responsable.
 
 ![Formulario completado junto al cuento generado](docs/cuento.png)
 
@@ -43,6 +43,16 @@ npm run dev
 npm start
 ```
 
+## Cómo se usa
+
+1. Completa el formulario y pulsa **Crear cuento**.
+2. Cuando aparezca el cuento, usa el chat que hay debajo:
+   - **Pedir un cambio:** pulsa una sugerencia, como «Cambia el final», o escribe la tuya. El cuento se actualiza.
+   - **Preguntar:** escribe, por ejemplo, «¿Por qué se perdió Luna?». El asistente responde sin cambiar el cuento.
+3. Pulsa **Empezar de nuevo** para borrar el cuento y la conversación.
+
+El chat solo trata del cuento: si le pides otra cosa, propone un cambio en la historia.
+
 ## Cómo funciona
 
 ```text
@@ -59,7 +69,19 @@ formulario y chat       valida y añade         escribe
 - **Clave protegida:** solo el servidor conoce la clave y habla con Gemini.
 - **Doble validación:** Angular y Express comprueban los datos. También rechazan correos y teléfonos.
 - **Sin almacenamiento:** la conversación solo existe en la página y se pierde al recargarla.
-- **Modelos de reserva:** si un modelo de Gemini está saturado, el servidor prueba con el siguiente. El orden se puede cambiar con `GEMINI_MODELS` en `server/.env`.
+- **Modelos de reserva:** si un modelo de Gemini está saturado, tarda más de 15 segundos o responde con un formato incorrecto, el servidor prueba con el siguiente. El orden se puede cambiar con `GEMINI_MODELS` en `server/.env`.
+
+### Componentes de Angular
+
+Todos son standalone y están en [src/app](src/app). Las peticiones HTTP se hacen en el servicio `StoryService`.
+
+| Componente   | Función                                         |
+| ------------ | ----------------------------------------------- |
+| `App`        | Une toda la página                              |
+| `StoryForm`  | Formulario para crear el cuento                 |
+| `StoryView`  | Cuento con título, párrafos y moraleja          |
+| `StoryChat`  | Chat para pedir cambios o preguntar             |
+| `FieldError` | Errores de los campos del formulario y del chat |
 
 ## Capturas
 
